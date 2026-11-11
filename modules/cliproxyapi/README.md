@@ -1,6 +1,6 @@
 # CLIProxyAPI
 
-Central gateway enabled only on gpu. Installs the official Linux release 8.0.42,
+Central gateway enabled only on gpu. Installs the official Linux release 8.0.67,
 verifies its release checksum, and runs `cliproxyapi.service` as the desktop user.
 The listener binds to the host's Tailscale IPv4 address on port 8317, with separate
 client and management keys. Join Tailscale before running the hook.

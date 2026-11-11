@@ -16,7 +16,7 @@ if [[ "$(id -u)" -eq 0 ]]; then
 fi
 
 umask 077
-version=8.0.42
+version=8.0.67
 case "$(uname -m)" in
   x86_64) architecture=amd64 ;;
   aarch64) architecture=aarch64 ;;
