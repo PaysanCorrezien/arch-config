@@ -6,7 +6,20 @@ const { spawnSync } = require('node:child_process');
 const directory = process.env.CLIPROXY_CONFIG_DIR || path.join(os.homedir(), '.config/cliproxyapi');
 const credentials = JSON.parse(fs.readFileSync(path.join(directory, 'credentials.json'), 'utf8'));
 const baseUrl = process.env.CLIPROXY_BASE_URL || 'http://gpu.tail66a3d.ts.net:8317';
-const result = spawnSync('codex', [
+const configuredCodexPath = process.env.FLEET_CODEX_EXECUTABLE || '/usr/bin/codex';
+if (!path.isAbsolute(configuredCodexPath)) {
+  console.error('FLEET_CODEX_EXECUTABLE must be an absolute path');
+  process.exit(127);
+}
+let codexExecutable;
+try {
+  codexExecutable = fs.realpathSync(configuredCodexPath);
+  fs.accessSync(codexExecutable, fs.constants.X_OK);
+} catch (error) {
+  console.error(`Could not resolve executable Codex CLI at ${configuredCodexPath}: ${error.message}`);
+  process.exit(127);
+}
+const result = spawnSync(codexExecutable, [
   '-c', 'model_provider="fleet-proxy"',
   '-c', 'model_providers.fleet-proxy.name="Fleet CLIProxyAPI"',
   '-c', `model_providers.fleet-proxy.base_url=${JSON.stringify(baseUrl.replace(/\/$/, '') + '/v1')}`,
@@ -14,5 +27,12 @@ const result = spawnSync('codex', [
   '-c', 'model_providers.fleet-proxy.env_key="FLEET_PROXY_API_KEY"',
   ...process.argv.slice(2),
 ], { stdio: 'inherit', env: { ...process.env, FLEET_PROXY_API_KEY: credentials.client } });
-if (result.error) console.error(result.error.message);
-process.exit(result.status ?? 1);
+if (result.error) {
+  console.error(result.error.message);
+  process.exit(1);
+}
+if (result.signal) {
+  process.kill(process.pid, result.signal);
+} else {
+  process.exit(result.status ?? 1);
+}

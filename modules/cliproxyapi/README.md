@@ -29,8 +29,10 @@ Usage statistics are in memory, not durable billing records.
 ## Clients and T3
 
 The hook installs `claude-proxy` and `codex-proxy` under `~/.local/bin`. Existing
-plain CLI settings are unchanged. In T3 provider settings use their absolute paths
-as the binary paths, then start new sessions. These launchers have been exercised
+plain CLI settings are unchanged. The Codex proxy invokes the resolved `/usr/bin/codex`
+executable directly so a leading `~/.local/bin` entry cannot recursively select the
+proxy as its own upstream. In T3 provider settings use the launchers’ absolute paths
+as binary paths, then start new sessions. These launchers have been exercised
 against the live gpu gateway during initial setup.
 
 For a remote client, copy only the launchers and a private `credentials.json`
