@@ -1,7 +1,6 @@
 # NOTE: top tier aliases
   alias q="exit"
 
-  alias rm="rm -irv"
 
   alias rmf="rm -rf"
 
@@ -27,7 +26,6 @@
 
   alias ll='lsd -l --classify --icon auto'
 
-  alias ls='lsd -l --classify --icon auto --sort time'
 
   alias lS='lsd -1 --icon=never'			                                                  # one column, just names
 
@@ -61,10 +59,6 @@
 
   alias ns="nh search"                # Quick package search
 
-  # cat alias...
-  alias cat="bat";
-  # cd alias...nosa
-  alias cd="z";
 
   #alias y="yazi";
   alias ccd="claude --dangerously-skip-permissions"
